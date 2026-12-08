@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SwapPhone 二手手機交易平台，安心刊登、搜尋與交流。">
+<title>SwapPhone｜二手手機交易平台</title>
+<style>
+:root{--ink:#17221f;--muted:#718078;--green:#1d765b;--lime:#d9f36a;--paper:#f5f7f2;--line:#e4e9e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1160px;margin:auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px;color:var(--green)}.logo span{color:var(--ink)}
+.navlinks{display:flex;align-items:center;gap:22px;color:#526159;font-size:14px}.navlinks a{color:inherit;text-decoration:none}
+.primary{background:var(--green);color:white;padding:12px 18px;border-radius:12px;font-weight:750}.primary:hover{background:#145a45}
+.hero{padding:58px 0 42px;background:#eaf0e7}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
+.eyebrow{color:var(--green);font-weight:800;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.12;letter-spacing:-2px;margin:14px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero p{color:#627168;line-height:1.8;max-width:520px}
+.hero-art{min-height:245px;border-radius:28px;background:var(--green);position:relative;display:grid;place-items:center;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff40;border-radius:50%;width:300px;height:300px}.hero-art:after{width:420px;height:420px}
+.phone{width:112px;height:200px;border:7px solid #17221f;border-radius:25px;background:linear-gradient(145deg,#e9f2d4,#b5d6ae);box-shadow:18px 20px 0 #102e25;transform:rotate(-10deg);z-index:1;display:grid;place-items:center;font-size:42px}
+.searchbar{display:flex;background:white;border:1px solid var(--line);padding:8px;border-radius:15px;max-width:690px;gap:8px;margin-top:25px;box-shadow:0 8px 25px #1b3c2b0b}
+.searchbar input{border:0;outline:0;flex:1;min-width:0;padding:8px 12px}.searchbar button{border-radius:10px;padding:11px 20px}
+main{padding:38px 0 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.8px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 24px}.chip{border:1px solid var(--line);background:white;color:#59675f;padding:9px 15px;border-radius:99px}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #183b2910}
+.product-img{height:180px;background:#edf1eb;display:grid;place-items:center;position:relative;font-size:65px}.condition{position:absolute;top:12px;left:12px;background:#fff;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:750}.heart{position:absolute;right:12px;top:10px;background:white;border-radius:50%;width:34px;height:34px;font-size:18px;color:#65736b}.heart.saved{color:#e35d69}
+.card-body{padding:15px}.brand{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1px}.card h3{font-size:16px;margin:6px 0 8px}.meta{font-size:12px;color:var(--muted)}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{font-size:21px;font-weight:900}.seller{font-size:11px;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;padding:55px;color:var(--muted);background:#fff;border-radius:18px}
+footer{background:#17221f;color:#dce7df;padding:30px 0;font-size:13px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal-bg{position:fixed;inset:0;background:#10201999;z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.modal-bg.show{display:flex}.modal{background:white;border-radius:22px;width:min(540px,100%);max-height:90vh;overflow:auto;padding:25px;position:relative}.modal h2{margin:0 0 18px}.close{position:absolute;right:18px;top:15px;background:#eef2ed;border-radius:50%;width:34px;height:34px;font-size:20px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#59675f}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:11px;outline-color:var(--green);background:white}.field textarea{min-height:80px;resize:vertical}.notice{background:#f1f6e7;color:#4d6345;padding:12px;border-radius:11px;font-size:12px;line-height:1.6;margin:12px 0}
+.detail-emoji{font-size:75px;text-align:center;background:#edf1eb;border-radius:16px;padding:24px;margin-bottom:15px}.detail-price{font-size:28px;font-weight:900;color:var(--green)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero-grid{grid-template-columns:1fr .7fr}}
+@media(max-width:650px){.wrap{padding:0 16px}.navlinks a{display:none}.nav{height:64px}.hero{padding:40px 0}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:180px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.product-img{height:140px}.card-body{padding:11px}.price{font-size:18px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">Swap<span>Phone.</span></div><nav class="navlinks"><a href="#market">探索手機</a><a href="#how">交易說明</a><a href="#footer">關於平台</a></nav><button class="primary" onclick="openSell()">＋ 我要刊登</button></div></header>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">SECOND LIFE, SMART CHOICE</div><h1>讓好手機，<br><em>找到下一位主人。</em></h1><p>精選二手手機交易平台。用合理價格入手好機，也讓閒置手機再次發揮價值。</p>
+<div class="searchbar"><input id="search" placeholder="搜尋品牌、型號，例如 iPhone 15" oninput="render()"><button class="primary" onclick="render()">搜尋</button></div></div><div class="hero-art"><div class="phone">✦</div></div></div></section>
+<main class="wrap" id="market"><div class="section-head"><div><div class="eyebrow">FIND YOUR NEXT PHONE</div><h2>探索二手機</h2><p>每一支手機，都有值得延續的好價值。</p></div><span id="count" class="meta"></span></div>
+<div class="filters" id="filters"><button class="chip active" data-brand="全部" onclick="setFilter(this)">全部</button><button class="chip" data-brand="Apple" onclick="setFilter(this)">Apple</button><button class="chip" data-brand="Samsung" onclick="setFilter(this)">Samsung</button><button class="chip" data-brand="Google" onclick="setFilter(this)">Google</button><button class="chip" data-brand="其他" onclick="setFilter(this)">其他品牌</button></div>
+<div class="grid" id="products"></div>
+<section id="how" style="margin-top:65px"><div class="section-head"><div><div class="eyebrow">SIMPLE & CLEAR</div><h2>簡單三步，安心交易</h2></div></div><div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="card card-body"><div style="font-size:28px">①</div><h3>找到理想手機</h3><div class="meta">使用搜尋與品牌分類，快速找到符合需求的商品。</div></div><div class="card card-body"><div style="font-size:28px">②</div><h3>確認商品資訊</h3><div class="meta">查看價格、保存狀況與賣家聯絡資訊，交易前充分溝通。</div></div><div class="card card-body"><div style="font-size:28px">③</div><h3>約定方式交易</h3><div class="meta">建議面交現場檢查，或使用有保障的第三方付款與物流。</div></div></div></section>
+</main><footer id="footer"><div class="wrap foot"><div><strong>SwapPhone.</strong><br>讓二手機流通，讓好選擇繼續發生。</div><div>© 2026 SwapPhone Demo · 示範網站</div></div></footer>
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<script>
+const seed=[
+{id:1,brand:"Apple",name:"iPhone 15 Pro 256GB",price:23900,condition:"近全新",storage:"256GB",color:"原色鈦金屬",emoji:"📱",seller:"小林",desc:"外觀保存良好，功能正常，附原盒與充電線。"},
+{id:2,brand:"Samsung",name:"Galaxy S24 Ultra 256GB",price:26800,condition:"九成新",storage:"256GB",color:"鈦灰",emoji:"📲",seller:"手機玩家",desc:"螢幕無刮傷，附保護殼與盒裝。"},
+{id:3,brand:"Apple",name:"iPhone 13 128GB",price:10900,condition:"九成新",storage:"128GB",color:"星光色",emoji:"📱",seller:"Mia",desc:"電池健康度良好，已恢復原廠設定。"},
+{id:4,brand:"Google",name:"Pixel 8 128GB",price:12500,condition:"八成新",storage:"128GB",color:"薄荷綠",emoji:"📳",seller:"阿哲",desc:"正常使用痕跡，鏡頭與功能皆正常。"},
+{id:5,brand:"Apple",name:"iPhone 14 Pro 256GB",price:17900,condition:"九成新",storage:"256GB",color:"深紫色",emoji:"📱",seller:"Cindy",desc:"無重大摔機紀錄，附透明保護殼。"},
+{id:6,brand:"Samsung",name:"Galaxy Z Flip5 256GB",price:13900,condition:"八成新",storage:"256GB",color:"奶油白",emoji:"📲",seller:"阿凱",desc:"摺疊功能正常，外觀有些微使用痕跡。"},
+{id:7,brand:"其他",name:"Sony Xperia 1 V 256GB",price:15800,condition:"九成新",storage:"256GB",color:"黑色",emoji:"📱",seller:"Ken",desc:"音訊與相機功能正常，盒裝配件齊全。"},
+{id:8,brand:"Google",name:"Pixel 7a 128GB",price:6900,condition:"八成新",storage:"128GB",color:"珊瑚色",emoji:"📳",seller:"小雨",desc:"日常使用正常，適合想體驗原生 Android 的買家。"}
+];
+let items=JSON.parse(localStorage.getItem("swapphone_items")||"null")||seed;
+let favorites=JSON.parse(localStorage.getItem("swapphone_favs")||"[]"),activeBrand="全部";
+const money=n=>"$"+Number(n).toLocaleString("zh-TW");
+function save(){localStorage.setItem("swapphone_items",JSON.stringify(items));localStorage.setItem("swapphone_favs",JSON.stringify(favorites))}
+function setFilter(btn){activeBrand=btn.dataset.brand;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===btn));render()}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const shown=items.filter(p=>(activeBrand==="全部"||p.brand===activeBrand||(activeBrand==="其他"&&p.brand==="其他"))&&(`${p.brand} ${p.name}`.toLowerCase().includes(q)));
+ document.getElementById("count").textContent=`共 ${shown.length} 件商品`;
+ document.getElementById("products").innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="product-img"><span class="condition">${esc(p.condition)}</span><button class="heart ${favorites.includes(p.id)?"saved":""}" onclick="toggleFav(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button>${p.emoji||"📱"}</div><div class="card-body"><div class="brand">${esc(p.brand.toUpperCase())}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.storage||"")} · ${esc(p.color||"")}</div><div class="price-row"><span class="price">${money(p.price)}</span><span class="seller">賣家 ${esc(p.seller)}</span></div><button style="width:100%;margin-top:13px;background:#eef4ec;color:#285d49;padding:10px;border-radius:10px;font-weight:750" onclick="detail(${p.id})">查看商品</button></div></article>`).join(""):'<div class="empty">找不到符合條件的手機，試試其他關鍵字吧。</div>';
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render()}
+function show(content){document.getElementById("modalContent").innerHTML=content;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function detail(id){const p=items.find(x=>x.id===id);show(`<div class="detail-emoji">${p.emoji||"📱"}</div><div class="brand">${esc(p.brand.toUpperCase())}</div><h2>${esc(p.name)}</h2><div class="detail-price">${money(p.price)}</div><p class="meta">${esc(p.condition)} · ${esc(p.storage||"")} · ${esc(p.color||"")}</p><p>${esc(p.desc)}</p><div class="notice">賣家：${esc(p.seller)}<br>這是展示用網站，尚未串接真實站內訊息與付款服務。請交易前確認手機來源、IMEI、功能及帳號已解除。</div><button class="primary" style="width:100%" onclick="alert('展示模式：請於正式平台串接聯絡賣家功能。')">聯絡賣家</button>`)}
+function openSell(){show(`<h2>刊登二手機</h2><p class="meta">填寫商品資料，讓下一位主人找到它。</p><form id="sellForm"><div class="formgrid"><div class="field"><label>品牌</label><select name="brand"><option>Apple</option><option>Samsung</option><option>Google</option><option>其他</option></select></div><div class="field"><label>商品狀況</label><select name="condition"><option>近全新</option><option>九成新</option><option>八成新</option><option>七成新</option></select></div><div class="field full"><label>手機型號</label><input name="name" required placeholder="例如 iPhone 15 128GB"></div><div class="field"><label>售價（NT$）</label><input name="price" type="number" min="1" required placeholder="例如 15000"></div><div class="field"><label>容量</label><input name="storage" placeholder="例如 128GB"></div><div class="field"><label>顏色</label><input name="color" placeholder="例如 黑色"></div><div class="field"><label>賣家暱稱</label><input name="seller" required placeholder="輸入暱稱"></div><div class="field full"><label>商品描述</label><textarea name="desc" placeholder="描述外觀、電池健康度、配件等"></textarea></div></div><div class="notice">目前刊登資料只儲存在此瀏覽器的 localStorage，清除瀏覽器資料後可能消失。</div><button class="primary" style="width:100%">確認刊登</button></form>`);
+ document.getElementById("sellForm").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));items.unshift({id:Date.now(),...d,price:Number(d.price),emoji:"📱"});save();closeModal();render();document.getElementById("market").scrollIntoView({behavior:"smooth"});};
+}
+render();
+</script></body></html>

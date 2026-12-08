@@ -1,0 +1,60 @@
+{
+  "project": {
+    "name": "SwapPhone",
+    "description": "二手手機交易平台示範資料",
+    "currency": "TWD",
+    "version": "1.0.0"
+  },
+  "categories": ["Apple", "Samsung", "Google", "其他"],
+  "conditionOptions": ["近全新", "九成新", "八成新", "七成新", "其他"],
+  "listings": [
+    {
+      "id": 1,
+      "brand": "Apple",
+      "model": "iPhone 15 Pro 256GB",
+      "storage": "256GB",
+      "color": "原色鈦金屬",
+      "condition": "近全新",
+      "price": 23900,
+      "seller": "小林",
+      "description": "外觀保存良好，功能正常，附原盒與充電線。"
+    },
+    {
+      "id": 2,
+      "brand": "Samsung",
+      "model": "Galaxy S24 Ultra 256GB",
+      "storage": "256GB",
+      "color": "鈦灰",
+      "condition": "九成新",
+      "price": 26800,
+      "seller": "手機玩家",
+      "description": "螢幕無刮傷，附保護殼與盒裝。"
+    },
+    {
+      "id": 3,
+      "brand": "Apple",
+      "model": "iPhone 13 128GB",
+      "storage": "128GB",
+      "color": "星光色",
+      "condition": "九成新",
+      "price": 10900,
+      "seller": "Mia",
+      "description": "電池健康度良好，已恢復原廠設定。"
+    },
+    {
+      "id": 4,
+      "brand": "Google",
+      "model": "Pixel 8 128GB",
+      "storage": "128GB",
+      "color": "薄荷綠",
+      "condition": "八成新",
+      "price": 12500,
+      "seller": "阿哲",
+      "description": "正常使用痕跡，鏡頭與功能皆正常。"
+    }
+  ],
+  "notes": [
+    "此 JSON 為初始展示資料，可作為前端測試或 API 範例。",
+    "HTML 示範頁目前使用內建資料與瀏覽器 localStorage，尚未讀取此檔或連接資料庫。"
+  ]
+}
